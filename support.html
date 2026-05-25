@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — Refro</title>
+<meta name="description" content="Support, FAQ, and contact for the Refro iOS app.">
+<style>
+  :root {
+    --bg: #0c111a;
+    --bg-soft: #161e2c;
+    --text: #f0f4f9;
+    --muted: #8e9bad;
+    --accent: #5FB6FF;
+    --border: #1e2737;
+    --max: 760px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  nav { max-width: var(--max); margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+  nav .brand { font-weight: 600; font-size: 18px; letter-spacing: 0.02em; }
+  nav .brand .mark { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav a { color: var(--muted); font-size: 14px; }
+  main { max-width: var(--max); margin: 0 auto; padding: 24px 24px 80px; }
+  h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    margin: 16px 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .lede { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 32px 0 10px;
+  }
+  p, li { font-size: 16px; }
+  details {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  details[open] { border-color: var(--accent); }
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details > p, details > ul { margin: 12px 0 4px; color: var(--text); }
+  .contact {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 12px;
+  }
+  footer {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  footer .links { display: flex; gap: 18px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand" style="color: var(--text);">Refr<span class="mark">o</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h1>Support</h1>
+  <p class="lede">Questions or feedback? Most common things are answered below. If you don't find what you need, please email us — we read every message.</p>
+
+  <h2>Getting started</h2>
+
+  <details>
+    <summary>How do I add a new appliance (fridge or freezer)?</summary>
+    <p>On the home screen, tap the <strong>+</strong> button in the top-right. Pick the type (Refrigerator or Freezer), give it a name, choose an icon and color, then tap Save.</p>
+  </details>
+
+  <details>
+    <summary>How do I add a new drawer or shelf to an appliance?</summary>
+    <p>From the home screen, tap an appliance card to open it. In the top-right corner you'll see a <strong>⋯</strong> menu button — tap it and choose <strong>Add drawer</strong>. You can name the drawer, pick an icon, and choose a color.</p>
+    <p>If the appliance currently has zero drawers, there's also a big <strong>Add drawer</strong> button shown in the empty-state view.</p>
+  </details>
+
+  <details>
+    <summary>How do I rename or delete a drawer or shelf?</summary>
+    <p><strong>Long-press</strong> the drawer card you want to change. A context menu appears with <strong>Edit</strong> and <strong>Delete</strong>. Editing lets you change the drawer's name, icon, and color. Deleting will also remove every item stored inside that drawer — Refro will ask you to confirm first.</p>
+  </details>
+
+  <details>
+    <summary>How do I add an item to a drawer?</summary>
+    <p>Tap an appliance, then tap the drawer you want. At the bottom of the drawer screen there is a large <strong>Add New Item</strong> button. Type a name, optionally a quantity (e.g. "500 g", "2 packs"), and optionally attach a photo from the camera or your photo library. Tap <strong>Add to Drawer</strong>.</p>
+  </details>
+
+  <details>
+    <summary>What do the green / yellow / orange / red dots next to my items mean?</summary>
+    <p>Refro automatically tracks how long each item has been in storage and colors the badge accordingly:</p>
+    <ul>
+      <li><strong>Green = Fresh</strong></li>
+      <li><strong>Yellow = Check soon</strong></li>
+      <li><strong>Orange = Old</strong></li>
+      <li><strong>Red = Very old</strong></li>
+    </ul>
+    <p>The thresholds are different for refrigerators (days) and freezers (months) — so a 5-day-old yogurt in the fridge is still "Fresh", but a 5-day-old plate of leftovers gets the "Check soon" badge.</p>
+  </details>
+
+  <h2>Common questions</h2>
+
+  <details>
+    <summary>I purchased "Remove Ads" but I still see the banner.</summary>
+    <p>Try these steps in order:</p>
+    <ul>
+      <li>Open the app, tap the gear icon (top-left) to open Settings, scroll to the <strong>Support Refro</strong> section and tap <strong>Restore Purchases</strong>.</li>
+      <li>Make sure you are signed in to the same Apple ID you used for the purchase (<em>iOS Settings &rarr; [your name] &rarr; Media &amp; Purchases</em>).</li>
+      <li>Force-quit the app (swipe up from the bottom of the screen and swipe the Refro card away) and relaunch it.</li>
+      <li>If the issue persists, email us at the address below with your Apple ID email and we will help.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Will my data sync between my iPhone and iPad?</summary>
+    <p>Not in version 1.0. Refro currently stores everything on the device you added it on — no iCloud sync. If you delete the app on a device, the data on that device is removed. We are considering adding optional iCloud sync in a future update.</p>
+  </details>
+
+  <details>
+    <summary>I uninstalled Refro by accident. Are my items gone?</summary>
+    <p>Yes. Because Refro keeps everything on-device with no server-side backup, uninstalling permanently removes the data on that device. We recommend re-installing carefully if you have a long history of items.</p>
+  </details>
+
+  <details>
+    <summary>Why does Refro ask for camera and photo library access?</summary>
+    <p>Only to let you attach a photo to an item (so you can see at a glance what's in a sealed container, for example). Photos are saved only inside the app on your device. They are never uploaded, shared, or analyzed. You can decline both permissions and the rest of the app will continue to work — only the photo feature will be disabled.</p>
+  </details>
+
+  <details>
+    <summary>How do I change the app's language?</summary>
+    <p>Refro follows your iOS system language. To change it, go to <em>iOS Settings &rarr; General &rarr; Language &amp; Region</em>, or <em>iOS Settings &rarr; Refro &rarr; Language</em> if you want to set the app's language independently of the system. Refro currently supports English and Turkish.</p>
+  </details>
+
+  <details>
+    <summary>Do you collect my data?</summary>
+    <p>No personal data leaves your device. Your items, photos, and appliance layout are stored only on your iPhone or iPad. The only outbound network traffic is from the Google AdMob banner and the StoreKit purchase flow. For the full breakdown, see our <a href="privacy.html">Privacy Policy</a>.</p>
+  </details>
+
+  <details>
+    <summary>Does Refro support iPad?</summary>
+    <p>Yes. Refro is a universal iOS app and runs on iPhone and iPad with iOS 17 or later. The interface adapts to the larger screen on iPad.</p>
+  </details>
+
+  <h2>Contact</h2>
+  <div class="contact">
+    <p>Couldn't find what you were looking for? Write to us and we'll get back to you as soon as we can.</p>
+    <p><strong>Email:</strong> <a href="mailto:nursimaunver@gmail.com?subject=Refro%20Support">nursimaunver@gmail.com</a></p>
+    <p style="color: var(--muted); font-size: 14px; margin-bottom: 0;">When reporting an issue, please include your iPhone or iPad model, iOS version, and (if relevant) the Apple ID email used for a purchase.</p>
+  </div>
+</main>
+
+<footer>
+  <div>&copy; <span id="year">2026</span> Nursima Ünver Aydıngül. All rights reserved.</div>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

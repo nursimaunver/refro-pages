@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refro — Fridge &amp; Freezer Tracker</title>
+<meta name="description" content="Refro is a simple iOS app that tracks what's in your refrigerator and freezer. Photo per item, smart freshness badges, English and Turkish.">
+<meta name="theme-color" content="#0c111a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='%230c111a'/%3E%3Cpath d='M50 20 L57 32 L67 30 L60 40 L70 48 L57 50 L55 62 L45 55 L33 60 L36 48 L26 40 L38 38 L40 26 L48 32 Z' fill='%235FB6FF'/%3E%3Ccircle cx='50' cy='44' r='3' fill='%230c111a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0c111a;
+    --bg-soft: #161e2c;
+    --text: #f0f4f9;
+    --muted: #8e9bad;
+    --accent: #5FB6FF;
+    --accent-soft: #2A6DF4;
+    --green: #34C759;
+    --border: #1e2737;
+    --max: 960px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header, main, footer { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  nav .brand {
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+  nav .brand .mark { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav a { color: var(--muted); font-size: 14px; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  .hero {
+    text-align: center;
+    padding: 72px 24px 56px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 700;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .mark { color: var(--accent); }
+  .hero p.lede {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto 28px;
+  }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent-soft); color: #ffffff; border-color: var(--accent-soft); }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .fridge {
+    width: 200px;
+    height: 260px;
+    margin: 48px auto 0;
+    position: relative;
+    border-radius: 22px;
+    border: 2px solid var(--accent);
+    background: linear-gradient(180deg, #1a2231 0%, #0f1623 100%);
+    box-shadow: 0 0 60px rgba(95, 182, 255, 0.18);
+  }
+  .fridge .shelf {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(95, 182, 255, 0.10);
+    border: 1px solid rgba(95, 182, 255, 0.25);
+  }
+  .fridge .shelf:nth-child(1) { top: 18px; }
+  .fridge .shelf:nth-child(2) { top: 66px; background: rgba(52, 199, 89, 0.10); border-color: rgba(52, 199, 89, 0.25); }
+  .fridge .shelf:nth-child(3) { top: 114px; background: rgba(245, 164, 122, 0.10); border-color: rgba(245, 164, 122, 0.25); }
+  .fridge .divider {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 162px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .fridge .drawer {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(199, 166, 240, 0.10);
+    border: 1px solid rgba(199, 166, 240, 0.25);
+  }
+  .fridge .drawer:nth-child(5) { top: 176px; }
+  .fridge .drawer:nth-child(6) { top: 212px; background: rgba(247, 215, 126, 0.10); border-color: rgba(247, 215, 126, 0.25); }
+  .fridge .handle {
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  section.features { padding: 48px 0 24px; }
+  section.features h2 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 32px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  section.langs {
+    text-align: center;
+    padding: 32px 0 48px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  section.langs span {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    margin: 4px;
+  }
+  footer {
+    padding: 40px 24px 48px;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--text); }
+  footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Refr<span class="mark">o</span></div>
+  <ul>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>Refr<span class="mark">o</span></h1>
+  <p class="lede">Know what's in your fridge and freezer. A simple iOS app that remembers when each item went in, so nothing turns into a mystery in the back.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="#" id="app-store-link">Coming soon to the App Store</a>
+    <a class="btn" href="support.html">Get Support</a>
+  </div>
+  <div class="fridge" aria-hidden="true">
+    <div class="handle"></div>
+    <div class="shelf"></div>
+    <div class="shelf"></div>
+    <div class="shelf"></div>
+    <div class="divider"></div>
+    <div class="drawer"></div>
+    <div class="drawer"></div>
+  </div>
+</header>
+
+<main>
+  <section class="features">
+    <h2>Built for families who actually use what they freeze.</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Multiple appliances</h3>
+        <p>Add a kitchen fridge, a garage freezer, a chest freezer — as many as you own, each with its own color and layout.</p>
+      </div>
+      <div class="card">
+        <h3>Custom drawers</h3>
+        <p>Name your shelves and drawers however makes sense. Rename, recolor, or add new ones any time.</p>
+      </div>
+      <div class="card">
+        <h3>Photo per item</h3>
+        <p>Snap a quick photo from the camera or your library — stored only on your device, never uploaded.</p>
+      </div>
+      <div class="card">
+        <h3>Smart freshness badges</h3>
+        <p>Each item shows when it was added, tinted green to red as it ages. Fridge items age in days, freezer items in months.</p>
+      </div>
+      <div class="card">
+        <h3>Fast search</h3>
+        <p>Find anything across every appliance at once. Tap a result to jump straight to its drawer.</p>
+      </div>
+      <div class="card">
+        <h3>Works offline</h3>
+        <p>Your items, photos, and layouts stay on-device. No accounts, no analytics, no syncing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="langs">
+    Available in
+    <span>English</span><span>Türkçe</span>
+  </section>
+</main>
+
+<footer>
+  <div>&copy; <span id="year">2026</span> Nursima Ünver Aydıngül. All rights reserved.</div>
+  <div class="links">
+    <a href="privacy.html">Privacy</a>
+    <a href="support.html">Support</a>
+    <a href="mailto:nursimaunver@gmail.com">Contact</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
